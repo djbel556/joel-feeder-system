@@ -1,0 +1,57 @@
+
+A. Business profile
+
+What is the business name, and how long have you been operating?
+Joel Feeder (or suggest, currently no name)
+What products do you carry (brands, sizes, bottles vs. cans)?
+pepsi, 7up, (in bottled liters or 1.5l)
+About how many store customers and how many employees (drivers, helpers) do you have?
+lots of customer prolly all brgy store. one owner/driver and one helper
+How do you deliver (trucks, routes, schedule)?
+trucks, Memory schedule
+
+B. Current process
+1. How do stores place orders (in person, text, call, Viber)?
+in person at first then call later on
+
+3. How do you record orders right now (notebook, Excel, memory)?
+notebook and memory
+5. How do you track stock in the warehouse and on the truck?
+count, and memory +count dor the truck
+7. How do you handle empty bottles and crates?
+pick up during the next delivery 
+9. How do you record deliveries and payments? Do stores pay cash or on credit (utang)?
+notebook list and memory. cash and utang, still on notebook listed
+11. Who handles each step (owner, staff, driver)?
+Owner manage
+13. Do you currently use any app, software, or spreadsheet? Which one?
+Manual all
+
+C. Problems
+1. What mistakes or delays happen most often?
+counting stocks, and mistakes in both deliveries and ddebt collection
+3. Has stock ever run out, gone missing, or been miscounted?
+yes
+5. Is it hard to track which stores still owe you money or how much?
+kinda used to it
+7. Which problem costs you the most time or money?
+count stocks
+1. What takes the most time each day?
+stocks
+
+D. Needs and features
+1. What information do you most need to see quickly (stock left, unpaid balances, daily sales)?
+Stocks then sales and debtors
+3. What would you want a system to do first?
+Check stocks prolly
+5. What reports do you need (daily, weekly, monthly)?
+Daily or weekly
+7. Who would use the system, and how comfortable are they with computers or phones?
+Owner
+9. Would you prefer it on a computer, a phone, or both?
+Phone
+
+E. Wrap-up
+1. Is there anything else we should know?
+2. When can we come back to show you the finished system?
+3.

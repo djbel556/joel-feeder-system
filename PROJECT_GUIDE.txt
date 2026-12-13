@@ -1,0 +1,322 @@
+JOEL FEEDER INVENTORY, SALES, AND UTANG MONITOR
+================================================
+
+PROJECT GUIDE - FIRST RUN, DEMO, AND CODE TOUR
+
+This file is the step-by-step guide for starting and demonstrating the project.
+The application is a mobile-first web app built with HTML, CSS, and vanilla
+JavaScript modules. It stores data in the browser and does not need a backend,
+account, or database server.
+
+
+1. WHAT IS ALREADY BUILT
+------------------------
+
+The app's screen labels and buttons are in everyday Cebuano/Bisaya, except
+"Home" and "Stock", which the owner asked to keep. The layout uses bigger,
+plain buttons for easier phone use.
+
+The starter app contains:
+
+- A simple Home page with remaining stock counts first, today's sales, and
+  unpaid balance.
+- Three Home actions: "Dugang Stock" (add stock) and "Bag-ong Baligya" (start a
+  new sale) side-by-side, followed by "Bayad sa Utang" (open a store's unpaid
+  balance and record the payment). "Dugang Stock" opens a quick-entry dialog
+  without leaving Home.
+- Three bottom navigation buttons: Home, Stock, and Uban pa.
+- A Stock page with clear bottle counts, side-by-side stock-in and
+  count-correction buttons, a tucked-away product manager with price editing
+  and archive/restore controls, and movement history. Count corrections require
+  a reason.
+- A Baligya page with store selection, products and quantities, Cash or Utang,
+  and a confirmation before saving.
+- An Utang page listing stores with balances, highest balance first. Selecting
+  a store shows its sale/payment history and a payment form. Payments above
+  the current balance are rejected.
+- A customer manager under Uban pa. Stores can only be archived after their
+  unpaid balance reaches zero; their sales and payment history is retained.
+- A Mga report page under Uban pa with daily/weekly sales totals, cash vs.
+  utang totals, received payments, units sold by product, remaining stock, and
+  unpaid balances.
+- A Load sample data action with four example drinks, eight stores, example
+  sales, payments, and movements.
+- No language switch; app labels start in Cebuano/Bisaya.
+- Browser localStorage persistence and a service worker for offline loading.
+
+The sample data is for demonstration only. It is not connected to a real
+business account and is stored only in the browser profile being used.
+
+
+2. OPEN THE PROJECT IN VS CODE
+------------------------------
+
+1. Open Visual Studio Code.
+2. Select File > Open Folder.
+3. Choose the folder containing this file:
+   IT101 - CHI\FINAL PROJECT
+4. In the VS Code Explorer, confirm you can see index.html, PROJECT_GUIDE.txt,
+   css, js, icons, manifest.json, and service-worker.js.
+
+
+3. RUN IT LOCALLY (RECOMMENDED: LIVE SERVER)
+--------------------------------------------
+
+The app uses JavaScript ES modules and a service worker. Do not open index.html
+by double-clicking it or use a file:/// URL. Browsers block some of these
+features on file URLs.
+
+1. In VS Code, open Extensions (the four-square icon on the left).
+2. Search for "Live Server" and install the extension if it is not installed.
+3. In the Explorer, right-click index.html.
+4. Choose "Open with Live Server".
+5. A browser should open to an address similar to:
+   http://127.0.0.1:5500/
+6. If it does not open automatically, copy the local address shown by Live
+   Server into Chrome.
+
+Use the local address from Live Server. The app registers its service worker
+only on localhost or an HTTPS website. The service worker may take a moment to
+cache all app files on the first visit.
+
+
+4. LOAD AND TRY THE DEMONSTRATION DATA
+--------------------------------------
+
+1. On the first visit, the app has no saved records.
+2. On Home or Stock, press "Load sample data".
+3. Return to Home to see sample stock, today's sales, low stock, and unpaid
+   balances.
+4. On Home, press "Dugang Stock". In the dialog, choose the product, enter a
+   positive whole number, and save. To correct a count, open Stock and press
+   "Itul-id ang ihap"; enter the correct count and a reason. Open
+   "Pagdumala sa produkto" at the bottom of Stock to change a price, archive a
+   product, or restore one.
+   Archiving keeps its current stock and history; the product must be restored
+   before it can be sold or its stock/price changed.
+5. On Home, press "Bag-ong Baligya":
+   - Select a tindahan (store).
+   - Select a product and quantity no greater than the remaining stock, then
+     press "Idugang". The quantity field shows and enforces the available
+     maximum; the sale is also checked again before saving.
+   - Add another item if desired.
+   - Choose Cash or Utang.
+   - Press "I-save ang baligya" and accept the confirmation.
+   - Verify stock went down and the sale appears on Home.
+6. On Home, press "Bayad sa Utang" or open Utang under "Uban pa":
+   - Select a store with a balance.
+   - Enter a payment amount and press "Itala ang bayad".
+   - Confirm it. The balance and history should update.
+   - Try entering more than the displayed balance; it should be rejected.
+7. On Reports, switch between Daily and Weekly to view the totals.
+8. Open "Uban pa" to see Utang and Mga report.
+
+The sample stock figures represent current example counts. Sample sales and
+movements demonstrate the history; they are not intended as a fully reconciled
+opening-stock ledger.
+
+
+5. CHECK THE MOBILE LAYOUT AND OFFLINE MODE
+-------------------------------------------
+
+Mobile layout:
+1. In Chrome, press F12 or open Developer Tools from the browser menu.
+2. Turn on the device toolbar (phone/tablet icon).
+3. Choose a phone size and test the three bottom navigation buttons and the
+   three large Home actions.
+4. Check that tap targets are comfortable, that the page does not scroll
+   sideways, that the Home heading clears the sticky top bar, and that each
+   product name/size stays together in the stock summary. Check that Dugang
+   Stock opens over Home, the sale quantity fields align, quantities cannot
+   exceed remaining stock, and the phone's Back button returns from Utang to
+   Uban pa.
+
+Offline:
+1. Visit the app once while online and wait briefly for the service worker.
+2. In Chrome Developer Tools, open Application > Service Workers and check
+   that service-worker.js is activated.
+3. In the Network panel, choose Offline.
+4. Reload the page. The application shell should open from its cache.
+5. Restore the network when finished.
+
+For installation on a phone, deploy the site to a static host that serves HTTPS,
+then open that HTTPS address on the phone and use the browser's Install or
+"Add to Home Screen" option. PWA installation prompts vary by browser.
+
+
+6. FILE MAP
+-----------
+
+index.html
+  App page shell, viewport metadata, navigation, manifest and CSS links.
+
+css/style.css
+  Mobile-first layout, colors, buttons, forms, cards, and responsive styles.
+
+js/storage.js
+  localStorage read/write, ID creation, blank state, and sample data.
+
+js/inventory.js
+  Stock-in, stock adjustment, price updates, and low-stock rules.
+
+js/sales.js
+  Sale validation, stock deduction, sale record, and movement log.
+
+js/debtors.js
+  Derived store balances and payment validation.
+
+js/reports.js
+  Daily/weekly date ranges and report calculations.
+
+js/app.js
+  Navigation, Cebuano/Bisaya labels, screen rendering, form handling,
+  the quick-stock dialog, quantity limits, archive management, confirmations,
+  and success/error messages.
+
+manifest.json
+  App name, theme, standalone display mode, and install icon metadata.
+
+service-worker.js
+  Pre-caches the app shell and serves cached files when offline.
+
+icons/icon.svg
+  Simple scalable install/app icon.
+
+PROJECT_GUIDE.txt
+  This setup and demonstration guide.
+
+
+7. DATA AND IMPORTANT BEHAVIOR
+------------------------------
+
+The browser stores one JSON state object under the localStorage key
+"joel-feeder-state-v1". Its main arrays are:
+
+- products: product details, price, stock, and low-stock threshold
+- stores: store name and barangay
+- sales: date, store, line items, total, and cash/utang payment type
+- payments: date, store, and amount
+- movements: stock in/out/adjustment history and explanation
+
+A store's balance is calculated when needed:
+  max(0, total of that store's utang sales minus its recorded payments)
+
+The balance is not separately stored. This avoids saving two conflicting
+versions of the same balance. A product is low-stock when its count is less
+than or equal to its per-product low-stock threshold. Adjustments require a
+reason and record the difference as a movement.
+
+Archived products and stores are hidden from new sales but remain in saved
+records so past sales, payments, stock counts, and reports keep their original
+references. A product can be archived with stock remaining; this does not
+create a stock write-off. A store can only be archived when its unpaid balance
+is zero. Restore archived records from the corresponding management section.
+
+Data belongs to the browser on this device. Clearing browser site data, using
+another browser/profile, or changing devices will not carry records across.
+There is no automatic cloud backup, sync, user login, multi-user access, or
+server-side database. Export/import and secure backups should be added before
+using this for important real business records.
+
+The current starter uses fixed sample products and stores. It does not yet have
+screens to create products or stores.
+
+
+8. HOW TO EXPLAIN THE PROJECT
+-----------------------------
+
+Purpose and design choices:
+- The interview notes identified stock as the first thing to check, followed
+  by sales and debtor balances. They also called for phone use and daily or
+  weekly reports. The Home summary and primary actions follow that order.
+- This is a mobile-first prototype made with HTML, CSS, and vanilla JavaScript
+  ES modules. It uses browser APIs; there is no UI framework, build step,
+  server-side code, or database service.
+- The Home quick-stock dialog keeps a fast stock entry within the current
+  screen. The sale form sets a maximum from the selected product's remaining
+  stock, and the sale logic checks quantities again before changing inventory.
+
+Low-stock rule and the exact sample cutoffs:
+- Each product has a `lowStockLevel`. A warning appears when
+  `stock <= lowStockLevel`; being exactly at the cutoff counts as low.
+- The sample data starts with these values:
+
+  Product       Sample stock   Low-stock cutoff
+  Pepsi 1 L          36                8
+  Pepsi 1.5 L        22                6
+  7up 1 L             5                8
+  7up 1.5 L          14                6
+
+- For example, 7up 1 L at 5 bottles is flagged because 5 is less than or
+  equal to its cutoff of 8. Selling is limited by actual stock, not by the
+  low-stock cutoff.
+- Important: these cutoffs are values in the demonstration data, not a
+  universal standard or a confirmed business reorder policy. The interview
+  notes did not specify a numeric cutoff. Confirm real reorder levels with the
+  owner using typical demand, delivery timing, and desired reserve stock.
+  There is currently no screen to edit a product's low-stock cutoff.
+
+Other behavior worth explaining:
+- Quantities are whole bottles. A sale may use all remaining bottles, but may
+  not exceed the stock left after items already added to the cart.
+- Each saved sale records the unit price used at that time. Changing a
+  product's price affects future sales, not past records.
+- An unpaid balance is derived from utang sales minus recorded payments and
+  never displays below zero. A payment above the current balance is rejected.
+- Daily reports use the browser's local day. Weekly reports start on Sunday.
+- Archiving hides a product or store from new sales but keeps its record and
+  history. Product stock is not written off by archiving. A store can only be
+  archived with no outstanding balance.
+
+Data privacy and prototype limitations:
+- Saved records live in the browser's localStorage for that browser profile;
+  they are not sent to a server and do not sync across devices.
+- The app has no login, user roles, server-side access control, app-level
+  encryption, or automatic backup. A phone/browser reset or cleared site data
+  can lose records. Do not use real customer or financial data as if it were
+  backed up; use sample data in demonstrations and screenshots.
+- Sample records are fictional demo data, not a verified business ledger.
+  Sample sales and stock movements are illustrative and are not a reconciled
+  opening-stock history.
+- Product and store creation, low-stock cutoff editing, data export/import,
+  and protected backups are not implemented yet.
+
+
+9. TROUBLESHOOTING
+------------------
+
+Blank page or module-loading error:
+- Confirm the page was opened through Live Server (http://localhost or
+  http://127.0.0.1), not file:///.
+- In Chrome Developer Tools > Console, read the first error.
+- Confirm js/app.js and the other js files still exist in the js folder.
+
+Sample data does not appear:
+- Refresh once and press "Load sample data" on Home.
+- Check the browser console for localStorage errors.
+
+Changes do not appear offline:
+- Visit while online first so the service worker can cache the app files.
+- In Developer Tools > Application > Service Workers, unregister an old worker
+  if you changed app files and need to test a clean cache, then reload online.
+
+Reset demo records:
+- The app currently has no reset control. In Chrome Developer Tools > Console,
+  run:
+    localStorage.removeItem("joel-feeder-state-v1")
+  Then reload the page.
+- This permanently removes records stored by this app in that browser. Do not
+  do this if you need the data.
+
+
+10. SUGGESTED NEXT DEVELOPMENT STEPS
+-----------------------------------
+
+1. Ask the owner to test the workflows on a phone using only demo data.
+2. Record confusing labels, missing information, and any counting mistakes.
+3. Add product/store creation, low-stock cutoff editing, and data
+   export/restore with protected backups.
+4. Add tests for calculations and invalid inputs.
+5. Test on the target Android/iPhone browsers and an HTTPS deployment.
+6. Discuss backups and privacy before entering actual store or sales records.
+

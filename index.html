@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ceb">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#176b4d">
+    <meta name="description" content="Yano nga app sa stock, baligya ug utang sa Joel Feeder.">
+    <title>Joel Feeder | Stock ug Baligya</title>
+    <link rel="manifest" href="./manifest.json">
+    <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./css/style.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Joel Feeder Home">
+        <span class="brand-mark" aria-hidden="true">JF</span>
+        <span><strong>Joel Feeder</strong><small>Stock ug baligya</small></span>
+      </a>
+    </header>
+
+    <main id="app" class="app-main" tabindex="-1"></main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <nav class="bottom-nav" aria-label="Pangunang menu">
+      <button type="button" data-tab="home" class="nav-item active"><span aria-hidden="true">⌂</span><small>Home</small></button>
+      <button type="button" data-tab="stock" class="nav-item"><span aria-hidden="true">▤</span><small>Stock</small></button>
+      <button type="button" data-tab="more" class="nav-item"><span aria-hidden="true">☰</span><small>Dugang</small></button>
+    </nav>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>
