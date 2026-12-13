@@ -157,7 +157,7 @@ function renderHome() {
 function renderQuickStockDialog() {
   const products = activeProducts();
   if (!products.length) return "";
-  return `<dialog id="quick-stock-dialog" class="quick-stock-dialog" aria-labelledby="quick-stock-title">
+  return `<dialog id="quick-stock-dialog" class="form-dialog" aria-labelledby="quick-stock-title">
     <form id="quick-stock-form" class="form-card">
       <h2 id="quick-stock-title">${t("addStock")}</h2>
       <div class="field"><label for="quick-stock-product">${t("chooseProduct")}</label><select id="quick-stock-product" name="productId" required><option value="">${t("chooseProduct")}</option>${products.map((product) => `<option value="${escapeHtml(product.id)}">${escapeHtml(product.name)} ${escapeHtml(product.size)} · ${product.stock} ka botelya</option>`).join("")}</select></div>
@@ -198,20 +198,20 @@ function renderStock() {
       <div class="button-row"><button type="submit" class="primary-button">${t("savePrice")}</button><button type="button" class="secondary-button" data-action="cancel-stock">${t("cancel")}</button></div>
     </form>` : "";
     } else {
-    stockForm = `<form id="stock-form" class="form-card section">
-      <h2>${stockMode.mode === "in" ? t("addStock") : t("adjustStock")}${product ? ` · ${escapeHtml(product.name)} ${escapeHtml(product.size)}` : ""}</h2>
+    stockForm = `<dialog id="stock-entry-dialog" class="form-dialog" aria-labelledby="stock-entry-title"><form id="stock-form" class="form-card">
+    <h2 id="stock-entry-title">${stockMode.mode === "in" ? t("addStock") : t("adjustStock")}${product ? ` · ${escapeHtml(product.name)} ${escapeHtml(product.size)}` : ""}</h2>
       <input type="hidden" name="mode" value="${escapeHtml(stockMode.mode)}">
       <div class="field"><label for="stock-product">${t("chooseProduct")}</label><select id="stock-product" name="productId" required>${stockMode.productId ? "" : `<option value="">${t("chooseProduct")}</option>`}${activeProducts().map((item) => `<option value="${escapeHtml(item.id)}" ${item.id === stockMode.productId ? "selected" : ""}>${escapeHtml(item.name)} ${escapeHtml(item.size)} · ${item.stock} ka botelya</option>`).join("")}</select></div>
       ${stockMode.mode === "adjust" && product ? `<p class="inline-note">${t("stockCount")}: <strong>${product.stock}</strong></p>` : ""}
       <div class="field"><label for="stock-qty">${stockMode.mode === "in" ? t("quantity") : t("newCount")}</label><input id="stock-qty" name="qty" type="number" min="${stockMode.mode === "in" ? "1" : "0"}" step="1" required></div>
       ${stockMode.mode === "adjust" ? `<div class="field"><label for="stock-note">${t("reason")}</label><input id="stock-note" name="note" maxlength="120" required></div>` : ""}
       <div class="button-row"><button type="submit" class="primary-button">${t("saveStock")}</button><button type="button" class="secondary-button" data-action="cancel-stock">${t("cancel")}</button></div>
-    </form>`;
+    </form></dialog>`;
     }
   }
   const movementRows = movements.map((movement) => `<div class="history-item"><strong>${escapeHtml(productName(movement.productId))} · ${movement.type === "in" ? "+" : ""}${movement.qty}</strong><p>${escapeHtml(movement.note)} · ${dateTime(movement.date)}</p></div>`).join("");
   const stockContent = products.length
-    ? `<div class="list">${productCards}</div>${stockForm}`
+    ? `<div class="list">${productCards}</div>`
     : state.products.length
       ? empty(t("noActiveProducts"), t("archivedStockHelp"))
       : empty(t("noStock"), t("sampleNote"), `<button type="button" class="primary-button" data-action="load-sample">${t("loadSample")}</button>`);
@@ -219,7 +219,7 @@ function renderStock() {
     ? `<section class="section panel"><div class="section-title"><h2>Kasaysayan sa stock</h2></div>${movementRows || `<p class="muted">${t("history")}: —</p>`}</section>`
     : "";
   return `${pageHeading(t("stock"))}
-    ${stockContent}${movementHistory}${priceManagement}`;
+    ${stockContent}${stockForm}${movementHistory}${priceManagement}`;
 }
 
 function renderSell() {
@@ -378,7 +378,14 @@ document.addEventListener("click", (event) => {
     } else if (action === "stock-mode") {
       stockMode = { mode: button.dataset.mode, productId: button.dataset.product };
       render();
-      document.querySelector(stockMode.mode === "price" ? "#new-price" : "#stock-qty")?.focus();
+      if (stockMode.mode === "price") {
+        document.querySelector("#new-price")?.focus();
+      } else {
+        const dialog = app.querySelector("#stock-entry-dialog");
+        dialog?.addEventListener("cancel", () => { stockMode = null; }, { once: true });
+        dialog?.showModal();
+        dialog?.querySelector("#stock-qty")?.focus();
+      }
     } else if (action === "archive-product") {
       const product = state.products.find((entry) => entry.id === button.dataset.product);
       if (!product || product.archived) throw new Error(t("notAvailable"));
@@ -408,6 +415,7 @@ document.addEventListener("click", (event) => {
       store.archived = false;
       persist("Naibalik ang kostomer.");
     } else if (action === "cancel-stock") {
+      app.querySelector("#stock-entry-dialog")?.close();
       stockMode = null;
       render();
     } else if (action === "remove-cart") {

@@ -1,4 +1,4 @@
-const CACHE_NAME = "joel-feeder-v12";
+const CACHE_NAME = "joel-feeder-v14";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -10,7 +10,7 @@ const APP_FILES = [
   "./js/reports.js",
   "./js/app.js",
   "./manifest.json",
-  "./icons/icon.svg"
+  "./icons/icon-jf.svg"
 ];
 
 self.addEventListener("install", (event) => {

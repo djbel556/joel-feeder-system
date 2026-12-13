@@ -72,9 +72,9 @@ p { line-height: 1.5; }
 .empty-state strong { display: block; color: #26372d; margin-bottom: 7px; }
 .empty-state p { margin: 0 0 14px; font-size: 14px; }
 .form-card { display: grid; gap: 15px; padding: 16px; }
-.quick-stock-dialog { width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; overflow: auto; border: 0; background: transparent; }
-.quick-stock-dialog::backdrop { background: rgb(0 0 0 / 48%); }
-.quick-stock-dialog .form-card { box-shadow: 0 14px 40px rgb(0 0 0 / 24%); }
+.form-dialog { width: min(480px, calc(100% - 32px)); max-height: calc(100% - 32px); padding: 0; overflow: auto; border: 0; background: transparent; }
+.form-dialog::backdrop { background: rgb(0 0 0 / 48%); }
+.form-dialog .form-card { box-shadow: 0 14px 40px rgb(0 0 0 / 24%); }
 .field { display: grid; gap: 8px; }
 .field label { font-size: 16px; font-weight: 700; }
 .field-label { font-size: 16px; font-weight: 700; }

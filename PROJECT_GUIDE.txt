@@ -26,9 +26,9 @@ The starter app contains:
   without leaving Home.
 - Three bottom navigation buttons: Home, Stock, and Uban pa.
 - A Stock page with clear bottle counts, side-by-side stock-in and
-  count-correction buttons, a tucked-away product manager with price editing
-  and archive/restore controls, and movement history. Count corrections require
-  a reason.
+  count-correction buttons that open forms only when tapped, a tucked-away
+  product manager with price editing and archive/restore controls, and movement
+  history. Count corrections require a reason.
 - A Baligya page with store selection, products and quantities, Cash or Utang,
   and a confirmation before saving.
 - An Utang page listing stores with balances, highest balance first. Selecting
@@ -89,7 +89,7 @@ cache all app files on the first visit.
    balances.
 4. On Home, press "Dugang Stock". In the dialog, choose the product, enter a
    positive whole number, and save. To correct a count, open Stock and press
-   "Itul-id ang ihap"; enter the correct count and a reason. Open
+   "Itul-id ang ihap"; its dialog asks for the correct count and a reason. Open
    "Pagdumala sa produkto" at the bottom of Stock to change a price, archive a
    product, or restore one.
    Archiving keeps its current stock and history; the product must be restored
@@ -179,8 +179,8 @@ manifest.json
 service-worker.js
   Pre-caches the app shell and serves cached files when offline.
 
-icons/icon.svg
-  Simple scalable install/app icon.
+icons/icon-jf.svg
+  Scalable "JF" install/app icon. The manifest and browser favicon use it.
 
 PROJECT_GUIDE.txt
   This setup and demonstration guide.
