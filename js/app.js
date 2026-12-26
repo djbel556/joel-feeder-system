@@ -1,5 +1,5 @@
 import { loadState, saveState, makeSampleState } from "./storage.js";
-import { addStock, adjustStock, updatePrice, isLowStock } from "./inventory.js";
+import { addProduct, addStock, adjustStock, updatePrice, isLowStock } from "./inventory.js";
 import { recordSale } from "./sales.js";
 import { getStoreBalance, recordPayment } from "./debtors.js";
 import { summarize } from "./reports.js";
@@ -17,6 +17,15 @@ const words = {
   salesToday: "Baligya karong adlawa",
   newSale: "Bag-ong Baligya",
   addStock: "Dugang Stock",
+  newProduct: "Bag-ong produkto",
+  productName: "Ngalan sa produkto",
+  brand: "Brand",
+  size: "Gidak-on / format",
+  sellingPrice: "Presyo kada botelya (₱)",
+  openingStock: "Pasiunang stock",
+  lowStockLevel: "Pahimangno kon moubos sa",
+  saveProduct: "I-save ang produkto",
+  productSaved: "Na-save ang bag-ong produkto.",
   adjustStock: "Itul-id ang ihap",
   changePrice: "Usba ang presyo",
   currentPrice: "Presyo karon",
@@ -219,7 +228,23 @@ function renderStock() {
     ? `<section class="section panel"><div class="section-title"><h2>Kasaysayan sa stock</h2></div>${movementRows || `<p class="muted">${t("history")}: —</p>`}</section>`
     : "";
   return `${pageHeading(t("stock"))}
-    ${stockContent}${stockForm}${movementHistory}${priceManagement}`;
+    <button type="button" class="primary-button full section" data-action="new-product">${t("newProduct")}</button>
+    ${stockContent}${stockForm}${renderNewProductDialog()}${movementHistory}${priceManagement}`;
+}
+
+function renderNewProductDialog() {
+  return `<dialog id="new-product-dialog" class="form-dialog" aria-labelledby="new-product-title">
+    <form id="new-product-form" class="form-card">
+      <h2 id="new-product-title">${t("newProduct")}</h2>
+      <div class="field"><label for="product-name">${t("productName")}</label><input id="product-name" name="name" maxlength="80" autocomplete="off" required></div>
+      <div class="field"><label for="product-brand">${t("brand")}</label><input id="product-brand" name="brand" maxlength="80" autocomplete="off" required></div>
+      <div class="field"><label for="product-size">${t("size")}</label><input id="product-size" name="size" maxlength="40" placeholder="Pananglitan: 1 L" required></div>
+      <div class="field"><label for="product-price">${t("sellingPrice")}</label><input id="product-price" name="price" type="number" min="0.01" step="0.01" required></div>
+      <div class="field"><label for="product-stock">${t("openingStock")}</label><input id="product-stock" name="stock" type="number" min="0" step="1" value="0" required></div>
+      <div class="field"><label for="product-low-stock">${t("lowStockLevel")}</label><input id="product-low-stock" name="lowStockLevel" type="number" min="0" step="1" value="5" required></div>
+      <div class="button-row"><button type="submit" class="primary-button">${t("saveProduct")}</button><button type="button" class="secondary-button" data-action="cancel-new-product">${t("cancel")}</button></div>
+    </form>
+  </dialog>`;
 }
 
 function renderSell() {
@@ -373,6 +398,12 @@ document.addEventListener("click", (event) => {
       const dialog = app.querySelector("#quick-stock-dialog");
       dialog?.showModal();
       dialog?.querySelector("#quick-stock-product")?.focus();
+    } else if (action === "new-product") {
+      const dialog = app.querySelector("#new-product-dialog");
+      dialog?.showModal();
+      dialog?.querySelector("#product-name")?.focus();
+    } else if (action === "cancel-new-product") {
+      app.querySelector("#new-product-dialog")?.close();
     } else if (action === "close-quick-stock") {
       app.querySelector("#quick-stock-dialog")?.close();
     } else if (action === "stock-mode") {
@@ -488,6 +519,16 @@ document.addEventListener("submit", (event) => {
     } else if (form.id === "quick-stock-form") {
       addStock(state, String(data.get("productId") || ""), Number(data.get("qty")));
       persist(t("stockSaved"));
+    } else if (form.id === "new-product-form") {
+      addProduct(state, {
+        name: String(data.get("name") || ""),
+        brand: String(data.get("brand") || ""),
+        size: String(data.get("size") || ""),
+        price: Number(data.get("price")),
+        stock: Number(data.get("stock")),
+        lowStockLevel: Number(data.get("lowStockLevel"))
+      });
+      persist(t("productSaved"));
     } else if (form.id === "stock-form") {
       const productId = data.get("productId");
       const qty = Number(data.get("qty"));

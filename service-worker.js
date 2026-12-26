@@ -1,4 +1,4 @@
-const CACHE_NAME = "joel-feeder-v14";
+const CACHE_NAME = "joel-feeder-v15";
 const APP_FILES = [
   "./",
   "./index.html",
