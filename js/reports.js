@@ -1,3 +1,4 @@
+//Returns the start and end dates for a daily or weekly report period (petsa sa report)
 export function getPeriodRange(period, now = new Date()) {
   const start = new Date(now);
   start.setHours(0, 0, 0, 0);
@@ -6,7 +7,7 @@ export function getPeriodRange(period, now = new Date()) {
   end.setDate(end.getDate() + (period === "week" ? 7 : 1));
   return { start, end };
 }
-
+//Summarizes total sales, cash, utang, payments, and units sold within the period (total sa halin ug bayad)
 export function summarize(state, period, now = new Date()) {
   const { start, end } = getPeriodRange(period, now);
   const inRange = (entry) => {

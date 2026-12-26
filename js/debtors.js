@@ -1,5 +1,6 @@
 import { createId } from "./storage.js";
 
+// Calculates the remaining utang balance for a specific store
 export function getStoreBalance(state, storeId) {
   const creditSales = state.sales
     .filter((sale) => sale.storeId === storeId && sale.paymentType === "utang")
@@ -9,7 +10,7 @@ export function getStoreBalance(state, storeId) {
     .reduce((sum, payment) => sum + payment.amount, 0);
   return Math.max(0, creditSales - payments);
 }
-
+//Validates and records a new debt payment for a store
 export function recordPayment(state, storeId, amount) {
   if (!state.stores.some((store) => store.id === storeId)) throw new Error("Pilia ang tindahan.");
   if (!Number.isFinite(amount) || amount <= 0) throw new Error("Isulat ang kantidad nga labaw sa sero.");

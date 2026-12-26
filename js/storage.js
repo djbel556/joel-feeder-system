@@ -1,5 +1,5 @@
 const STORAGE_KEY = "joel-feeder-state-v1";
-
+//Generates a unique ID using a prefix, timestamp, and random string
 export function createId(prefix = "id") {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -7,7 +7,7 @@ export function createId(prefix = "id") {
 export function emptyState() {
   return { products: [], stores: [], sales: [], payments: [], movements: [] };
 }
-
+//Loads and validates saved application data from localStorage (kuhaon ang nasave nga datos)
 export function loadState() {
   const saved = localStorage.getItem(STORAGE_KEY);
   if (!saved) return emptyState();
@@ -23,7 +23,7 @@ export function loadState() {
     throw new Error("Dili mabasa ang na-save nga datos. Ayaw pag-load og sample data aron dili mapulihan ang naa na.");
   }
 }
-
+//Saves the current application state into localStorage (i-save ang datas sa storage)
 export function saveState(state) {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -32,7 +32,7 @@ export function saveState(state) {
     throw new Error("Wala na-save ang kausaban. Susiha ang storage sa phone ug sulayi pag-usab.");
   }
 }
-
+//Builds sample products, stores, sales, and payments for testing (sample nga datas para sa testing)
 export function makeSampleState() {
   const today = new Date();
   const date = (daysAgo) => {

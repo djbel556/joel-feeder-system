@@ -13,18 +13,19 @@ const APP_FILES = [
   "./icons/icon-jf.svg"
 ];
 
+//Caches essential app files during service worker installation (i-save ang files para sa offline)
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_FILES)));
   self.skipWaiting();
 });
-
+// Cleans up outdated caches when a new service worker activates (tangtangon ang daan nga cache)
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) => Promise.all(keys.filter((key) => key !== CACHE_NAME).map((key) => caches.delete(key))))
   );
   self.clients.claim();
 });
-
+//Serves cached files offline or fetches and caches new requests online (kuhaon sa cache o internet)
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
